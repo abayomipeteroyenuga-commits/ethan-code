@@ -48,6 +48,7 @@ const courses=[
 ["Show What You Made","Presenting a project means explaining the problem, solution and what you learned.","A project is more than code. Explain who it helps, demonstrate the important features, mention a challenge and describe one future improvement.","At a school exhibition, you do not only display your work; you explain what it does and what you discovered while making it.","My project helps...\nIt can...\nI learned...\nNext I would improve...","Write a four-sentence presentation for your imaginary project.","Practise explaining it in simple words without reading technical terms only.","What belongs in a project presentation?",["Purpose, features and learning","Only file names","Only colours"],0,"A strong presentation explains what you built and what you learned."]]}
 ];
 if (Array.isArray(window.ETHAN_EXTRA_COURSES)) courses.push(...window.ETHAN_EXTRA_COURSES);
+window.ETHAN_CODE_COURSES = courses;
 
 let current={c:0,l:0};
 const state=()=>{try{const s=JSON.parse(localStorage.getItem("ethanKidsCode")||'{"done":[]}');return {done:Array.isArray(s.done)?s.done:[],stars:Number(s.stars)||0,checks:s.checks||{},missions:s.missions||{}}}catch{return {done:[],stars:0,checks:{},missions:{}}}};
