@@ -16,16 +16,24 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
       };
     } catch (_) { return { done: [], stars: 0 }; }
   };
+  const readChallenges = () => {
+    try { const data = JSON.parse(localStorage.getItem("ethanCodeChallengeV8") || "{}"); return data && typeof data === "object" ? data : {}; }
+    catch (_) { return {}; }
+  };
   const render = () => {
     const courses = Array.isArray(window.ETHAN_CODE_COURSES) ? window.ETHAN_CODE_COURSES : [];
     const progress = readProgress();
     const total = courses.reduce((sum, course) => sum + (course.lessons?.length || 0), 0);
     const completed = progress.done.length;
+    const challengeProgress = readChallenges();
+    const challengeDone = Object.values(challengeProgress).filter(item => item?.done).length;
     const percent = total ? Math.min(100, Math.round(completed / total * 100)) : 0;
     $("dashLessonsDone").textContent = completed;
     $("dashLessonsTotal").textContent = total;
     $("dashLearningPercent").textContent = percent + "%";
     $("dashLearningStars").textContent = progress.stars;
+    const challengeCount = $("dashChallengesDone");
+    if (challengeCount) challengeCount.textContent = challengeDone + " / 12";
     $("dashOverallBar").style.width = percent + "%";
 
     const list = $("dashCourseList");
@@ -64,6 +72,7 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
     achievements.push({ icon: "⭐", name: "Lesson Explorer", earned: completed >= 3 });
     achievements.push({ icon: "🛠️", name: "Young Builder", earned: completed >= 9 });
     achievements.push({ icon: "🏆", name: "Code Creator", earned: completed >= 18 });
+    achievements.push({ icon: "🧪", name: "Challenge Finisher", earned: challengeDone >= 12 });
     $("dashAchievements").replaceChildren();
     achievements.forEach(item => {
       const badge = document.createElement("div");
@@ -103,4 +112,5 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
   account();
   window.addEventListener("ethan:cloud-state-loaded", render);
   window.addEventListener("ethan:progress-updated", render);
+  window.addEventListener("ethan:challenge-progress-updated", render);
 })();
