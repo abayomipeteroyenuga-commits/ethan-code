@@ -9,6 +9,9 @@ create table if not exists public.ethan_code_learner_progress (
 
 alter table public.ethan_code_learner_progress enable row level security;
 
+-- The authenticated Data API role receives only the operations protected by RLS.
+grant select, insert, update on public.ethan_code_learner_progress to authenticated;
+
 drop policy if exists learner_progress_read_own on public.ethan_code_learner_progress;
 create policy learner_progress_read_own
   on public.ethan_code_learner_progress for select to authenticated
