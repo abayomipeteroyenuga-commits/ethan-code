@@ -9,6 +9,20 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
   const signInLink = document.getElementById("cloudProgressSignIn");
   let user = null, ready = false, timer = null, queue = Promise.resolve();
 
+  const readChallengeProgress = () => {
+    try {
+      const saved = JSON.parse(localStorage.getItem("ethanCodeChallengeV8") || "{}");
+      return saved && typeof saved === "object" ? saved : {};
+    } catch (_) { return {}; }
+  };
+  const mergeChallengeProgress = (local, remote) => {
+    const result = { ...(remote || {}) };
+    Object.entries(local || {}).forEach(([key, value]) => {
+      const previous = result[key] || {};
+      result[key] = { ...previous, ...value, done: Boolean(previous.done || value?.done), code: value?.code || previous.code || "" };
+    });
+    return result;
+  };
   const localState = () => {
     try {
       const value = JSON.parse(localStorage.getItem("ethanKidsCode") || "{}");
@@ -16,17 +30,19 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
         done: Array.isArray(value.done) ? value.done.filter(x => typeof x === "string") : [],
         stars: Math.max(0, Number(value.stars) || 0),
         checks: value.checks && typeof value.checks === "object" ? value.checks : {},
-        missions: value.missions && typeof value.missions === "object" ? value.missions : {}
+        missions: value.missions && typeof value.missions === "object" ? value.missions : {},
+        challengeProgress: readChallengeProgress()
       };
     } catch (_) {
-      return { done: [], stars: 0, checks: {}, missions: {} };
+      return { done: [], stars: 0, checks: {}, missions: {}, challengeProgress: readChallengeProgress() };
     }
   };
   const normalise = value => ({
     done: Array.isArray(value?.done) ? value.done.filter(x => typeof x === "string") : [],
     stars: Math.max(0, Number(value?.stars) || 0),
     checks: value?.checks && typeof value.checks === "object" ? value.checks : {},
-    missions: value?.missions && typeof value.missions === "object" ? value.missions : {}
+    missions: value?.missions && typeof value.missions === "object" ? value.missions : {},
+    challengeProgress: value?.challengeProgress && typeof value.challengeProgress === "object" ? value.challengeProgress : {}
   });
   const merge = (local, remote) => {
     const done = [...new Set([...remote.done, ...local.done])];
@@ -34,7 +50,8 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
       done,
       stars: Math.max(local.stars, remote.stars, done.length),
       checks: { ...remote.checks, ...local.checks },
-      missions: { ...remote.missions, ...local.missions }
+      missions: { ...remote.missions, ...local.missions },
+      challengeProgress: mergeChallengeProgress(local.challengeProgress, remote.challengeProgress)
     };
   };
   const setStatus = (message, kind = "") => {
@@ -66,7 +83,11 @@ import { createAuthClient } from "https://esm.sh/@neondatabase/auth";
     return body;
   };
   const saveLocal = state => {
-    try { localStorage.setItem("ethanKidsCode", JSON.stringify(state)); } catch (_) {}
+    try {
+      const { challengeProgress, ...lessonState } = state;
+      localStorage.setItem("ethanKidsCode", JSON.stringify(lessonState));
+      if (challengeProgress) localStorage.setItem("ethanCodeChallengeV8", JSON.stringify(challengeProgress));
+    } catch (_) {}
     window.dispatchEvent(new CustomEvent("ethan:cloud-state-loaded", { detail: state }));
   };
   const currentUser = async () => {
