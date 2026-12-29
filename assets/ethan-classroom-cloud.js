@@ -47,11 +47,13 @@ function make(tag, cls, text){
 }
 function setSignedIn(user){
   currentUser=user; $("classAuthPanel").hidden=true; $("classCloudApp").hidden=false;
+  window.dispatchEvent(new CustomEvent("ethan:auth-changed",{detail:{signedIn:true,user:{id:user.id,name:user.name,email:user.email}}}));
   $("cloudUserLabel").textContent=user.name||"Ethan Code learner";
   $("cloudUserEmail").textContent=user.email||"";
 }
 function setSignedOut(){
   currentUser=null; selectedClass=null; $("classAuthPanel").hidden=false; $("classCloudApp").hidden=true;
+  window.dispatchEvent(new CustomEvent("ethan:auth-changed",{detail:{signedIn:false}}));
   $("cloudSelectedClass")?.setAttribute("hidden","");
 }
 function showAuthError(error){feedback("cloudAuthFeedback",errorText(error),"error")}
