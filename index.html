@@ -5,36 +5,27 @@
 <title>Ethan Code | Visual Coding, Scratch & Programming Academy</title><meta name="description" content="Learn coding step by step with Ethan Code by Ethan Digital Academy. Explore Scratch, Blockly, web development, Python concepts, robotics, coding challenges and creative projects."><link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="home">
-<header class="top">
- <a class="brand" href="index.html" aria-label="Ethan Code home"><img class="official-logo" src="assets/ethan-code-logo.png" alt="Ethan Code"></a>
- <button class="menubtn" id="menuBtn" aria-label="Open menu">☰</button><nav id="mainNav"><a href="index.html">Home</a><a href="my-classroom.html">My Classroom</a><a href="courses.html">Courses</a><a href="coding-tools.html">Coding Tools</a><a href="block-lab.html">Block Lab</a><a href="code-studio.html">Code Studio</a><a href="practice.html">Practice</a><a href="projects.html">Projects</a><a href="classroom.html">Online Classroom</a></nav>
- <a class="pill account-nav-link" href="account.html">Login / Create account</a><button class="pill" id="progressBtn">My Progress</button><button class="pill install-app" id="installAppBtn" hidden>Install App</button>
-</header>
-
 <main>
-<section class="hero home-welcome home-account-welcome">
- <div class="hero-glow" aria-hidden="true"></div>
- <div class="welcome-copy">
-  <span class="tag">ETHAN CODE · LEARN · CREATE · INNOVATE</span>
-  <h1>Welcome to <em>Ethan Code</em></h1>
-  <p class="welcome-lead">Your journey into the world of technology starts here. Learn coding step by step, build exciting projects, solve challenges and develop skills for the future.</p>
-  <div class="welcome-points"><span>✓ Beginner-friendly lessons</span><span>✓ Interactive coding tools</span><span>✓ Real projects and challenges</span><span>✓ Track your learning progress</span></div>
-  <div class="welcome-caption"><span class="welcome-caption-icon">⌘</span><span><b>Imagine it. Code it. Build it.</b><small>Learn at your pace. Create with confidence.</small></span></div>
-  <div class="welcome-highlights"><article><b>01</b><span>Learn</span><small>Understand coding concepts</small></article><article><b>02</b><span>Practise</span><small>Build skills through activities</small></article><article><b>03</b><span>Create</span><small>Make projects of your own</small></article></div>
+<section class="launch-gate" aria-label="Ethan Code welcome and account access">
+ <div class="launch-brand">
+  <img src="assets/ethan-code-logo.png" alt="Ethan Code logo" class="launch-logo">
+  <p>LEARN · CREATE · INNOVATE</p>
+  <h1>Welcome to Ethan Code</h1>
+  <span>Your journey into coding starts here.</span>
  </div>
- <section class="account-card home-account-card" aria-labelledby="accountTitle">
-  <div class="account-tabs"><button type="button" class="active" id="accountLoginTab">Login</button><button type="button" id="accountSignupTab">Create account</button></div>
-  <div class="account-card-heading"><span class="unique-kicker">YOUR ETHAN CODE ACCOUNT</span><h2 id="accountTitle">Welcome back</h2><p id="accountSubtitle">Login to continue your learning journey.</p></div>
+ <section class="account-card home-account-card launch-account" aria-labelledby="accountTitle">
+  <div class="account-tabs"><button type="button" class="active" id="accountLoginTab">Sign in</button><button type="button" id="accountSignupTab">Create account</button></div>
+  <div class="account-card-heading"><span class="unique-kicker">YOUR ETHAN CODE ACCOUNT</span><h2 id="accountTitle">Welcome back</h2><p id="accountSubtitle">Sign in to continue your learning journey.</p></div>
   <form id="accountForm" novalidate>
    <div id="accountNameWrap" hidden><label class="unique-label" for="accountName">Full name</label><input id="accountName" name="name" autocomplete="name" maxlength="100" placeholder="Enter your full name"></div>
    <label class="unique-label" for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
    <label class="unique-label" for="accountPassword">Password</label><input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Enter your password">
    <div id="accountOtpWrap" hidden><label class="unique-label" for="accountOtp">Email verification code</label><input id="accountOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code sent to your email"><p class="account-hint">Check your inbox and enter the verification code.</p></div>
-   <button class="primary account-submit" id="accountSubmit" type="submit">Login</button>
+   <button class="primary account-submit" id="accountSubmit" type="submit">Sign in</button>
    <button class="secondary account-verify" id="accountVerify" type="button" hidden>Verify email</button>
-   <p class="classroom-feedback" id="accountFeedback" role="status" aria-live="polite">Use your Ethan Code account to access your learning dashboard.</p>
+   <p class="classroom-feedback" id="accountFeedback" role="status" aria-live="polite">Sign in or create an account to enter your learning space.</p>
   </form>
-  <p class="account-footnote">New to Ethan Code? Select Create account to get started.</p>
+  <p class="account-footnote">Your coding journey. Your progress. Your future.</p>
  </section>
 </section>
 <section class="welcome-feature-strip" aria-label="What learners can do with Ethan Code">
