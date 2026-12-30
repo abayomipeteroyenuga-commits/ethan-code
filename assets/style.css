@@ -293,3 +293,38 @@ body[data-page="home"] main>.home-account-welcome{grid-template-columns:minmax(0
 .home-account-welcome .welcome-copy{max-width:680px}.home-account-welcome .welcome-caption{margin-top:25px}.welcome-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:30px}.welcome-highlights article{display:grid;gap:6px;padding:15px 13px;border:1px solid #ffffff2b;border-radius:13px;background:#ffffff0c}.welcome-highlights b{font-size:10px;color:#6de5ff;letter-spacing:.12em}.welcome-highlights span{font-weight:850;color:#fff;font-size:14px}.welcome-highlights small{font-size:11px;line-height:1.4;color:#c7d9f5}.home-account-card{position:relative;z-index:3;width:100%;max-width:480px;justify-self:end;background:#fff;color:#15233d;border:1px solid #dce6f5;border-radius:22px;padding:clamp(21px,3vw,32px);box-shadow:0 25px 75px #00112f55;text-align:left}.home-account-card .account-card-heading h2{font-size:28px;color:#10213e;margin:9px 0}.home-account-card .account-card-heading p{font-size:13px;color:#64738c;line-height:1.55}.home-account-card form{display:grid;gap:9px;margin-top:19px}.home-account-card input{width:100%;min-height:47px;border:1px solid #d6dfed;border-radius:10px;padding:12px 13px;font:inherit;color:#15233d;background:#fff;margin:0}.home-account-card input:focus{outline:3px solid #1457d922;border-color:#1457d9}.home-account-card .unique-label{font-size:12px;font-weight:800;color:#30415d}.home-account-card .account-submit,.home-account-card .account-verify{width:100%;justify-content:center;margin-top:8px;min-height:48px}.home-account-card .classroom-feedback{min-height:20px;font-size:12px;line-height:1.5}.home-account-card .account-footnote{font-size:11px;color:#77849a;line-height:1.5;margin:16px 0 0}.home-account-card [hidden]{display:none!important}.ethan-footer{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 24px;padding:25px 18px;background:#071a43;color:#d7e5fa;text-align:center}.ethan-footer b{color:#fff;letter-spacing:.12em}.ethan-footer span,.ethan-footer small{font-size:12px}.ethan-footer strong{color:#7ce8ff;letter-spacing:.06em}.ethan-footer small{color:#c1d0e8}
 @media(max-width:980px){body[data-page="home"] main>.home-account-welcome{grid-template-columns:1fr;min-height:auto;gap:30px}.home-account-card{justify-self:center;max-width:560px}.home-account-welcome .welcome-copy{max-width:760px}}
 @media(max-width:600px){body[data-page="home"] main>.home-account-welcome{padding:35px 16px;gap:25px}.home-account-welcome h1{font-size:clamp(39px,11vw,55px)}.welcome-highlights{gap:7px}.welcome-highlights article{padding:11px 8px}.welcome-highlights span{font-size:12px}.welcome-highlights small{font-size:10px}.home-account-card{padding:20px;border-radius:17px}.ethan-footer{flex-direction:column;gap:8px}}
+
+
+/* ETHAN CODE — first-visit sign-in gateway */
+body[data-page="home"]{min-height:100vh;background:#f5f8fc;display:flex;flex-direction:column}
+body[data-page="home"]>header{display:none!important}
+body[data-page="home"]>main{width:100%;flex:1;display:flex;align-items:center;justify-content:center;padding:38px 24px 46px;box-sizing:border-box}
+body[data-page="home"]>main>.launch-gate{width:min(1160px,100%);min-height:600px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(350px,.8fr);align-items:center;gap:clamp(36px,7vw,100px);padding:clamp(28px,5vw,70px);box-sizing:border-box;background:linear-gradient(135deg,#fff 0%,#f1f6ff 100%);border:1px solid #e1e9f5;border-radius:30px;box-shadow:0 25px 80px rgba(20,43,82,.09)}
+body[data-page="home"]>main>.launch-gate~section{display:none!important}
+.launch-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
+.launch-logo{display:block;width:min(100%,510px);max-height:390px;object-fit:contain}
+.launch-brand>p{margin:22px 0 8px;color:#2860bb;font-size:12px;font-weight:900;letter-spacing:.22em}
+.launch-brand h1{margin:0;color:#10264d;font-size:clamp(28px,3.6vw,44px);line-height:1.12;letter-spacing:-.04em}
+.launch-brand>span{display:block;margin-top:12px;color:#687892;font-size:16px}
+.launch-account{justify-self:stretch;max-width:470px;width:100%;box-sizing:border-box}
+.launch-account .account-tabs{margin-bottom:24px}
+.launch-account .account-card-heading h2{color:#14284b}
+.launch-account .account-card-heading p{font-size:13px}
+.launch-account .account-footnote{text-align:center}
+body[data-page="home"]>.ethan-footer{width:100%;box-sizing:border-box;margin-top:auto}
+@media(max-width:850px){
+ body[data-page="home"]>main{padding:22px 15px 30px}
+ body[data-page="home"]>main>.launch-gate{grid-template-columns:1fr;gap:24px;min-height:0;padding:30px 22px;border-radius:22px}
+ .launch-logo{width:min(75%,330px);max-height:230px}
+ .launch-brand>p{margin-top:12px}
+ .launch-brand h1{font-size:clamp(27px,6vw,38px)}
+ .launch-brand>span{font-size:14px}
+ .launch-account{justify-self:center;max-width:520px}
+}
+@media(max-width:480px){
+ body[data-page="home"]>main{padding:12px 10px 22px}
+ body[data-page="home"]>main>.launch-gate{padding:22px 15px;gap:18px}
+ .launch-logo{width:min(72%,250px);max-height:180px}
+ .launch-account{padding:20px;border-radius:17px}
+ .ethan-footer{gap:7px;padding:20px 12px}
+}
