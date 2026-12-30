@@ -315,3 +315,9 @@ body[data-page="home"]>.ethan-footer{width:100%;box-sizing:border-box;margin-top
  body[data-page="home"] .pathfinder{padding:18px 4px}
  body[data-page="home"] .pathcards{grid-template-columns:1fr}
 }
+
+
+/* Official Ethan Code logo on the redesigned homepage hero */
+body[data-page="home"] .hero-brand-mark{display:inline-flex;align-items:center;justify-content:flex-start;margin:0 0 18px;padding:7px 12px;border:1px solid #ffffff2b;border-radius:14px;background:#ffffff12;}
+body[data-page="home"] .hero-brand-mark .official-logo{width:150px;height:68px;object-fit:contain;object-position:left center;}
+@media(max-width:600px){body[data-page="home"] .hero-brand-mark{margin-bottom:14px;padding:5px 9px}body[data-page="home"] .hero-brand-mark .official-logo{width:128px;height:58px}}
