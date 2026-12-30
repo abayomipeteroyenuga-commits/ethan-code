@@ -371,3 +371,53 @@ body:not([data-page="home"]) .top{padding-left:16px;padding-right:16px}
 body:not([data-page="home"]) .top .official-logo{width:118px;height:44px}
 body:not([data-page="home"]) .top .pill{padding:10px 12px;font-size:11px}
 }
+
+/* Ethan Code professional page structure and responsive navigation */
+body[data-page="home"] main>.home-welcome{grid-template-columns:minmax(0,1.05fr) minmax(340px,.82fr);align-items:center;gap:clamp(28px,4vw,58px);min-height:650px;padding:clamp(42px,5.5vw,76px) clamp(22px,6vw,92px)}
+body[data-page="home"] .welcome-copy{max-width:700px}
+body[data-page="home"] .hero-brand-mark{min-width:210px!important;min-height:92px!important;padding:12px 18px!important;border-radius:16px!important;border-color:#d9e5f5!important;box-shadow:0 12px 30px rgba(0,12,42,.22)!important}
+body[data-page="home"] .hero-brand-mark .official-logo{width:180px!important;height:66px!important;object-fit:contain!important}
+body[data-page="home"] .home-account-card{max-width:455px;justify-self:end;padding:clamp(22px,2.6vw,34px)}
+body[data-page="home"] .account-tabs{margin-bottom:22px}
+body[data-page="home"] .welcome-feature-strip{box-shadow:0 10px 30px #163c7008}
+body[data-page="home"] #pathfinder{padding-top:66px;padding-bottom:76px}
+body[data-page="home"] #pathfinder .pathcards{gap:18px}
+body[data-page="home"] #pathfinder .pathcards button{min-height:170px;padding:24px;text-align:left;border:1px solid #dce6f5;border-radius:18px;background:#fff;box-shadow:0 12px 28px #17345c0a;transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+body[data-page="home"] #pathfinder .pathcards button:hover{transform:translateY(-3px);border-color:#8baaf1;box-shadow:0 18px 34px #17345c16}
+body[data-page="home"] #pathfinder .pathcards button strong,body[data-page="home"] #pathfinder .pathcards button span{display:block;margin-top:9px}
+body[data-page="home"] #pathfinder .pathcards button strong{font-size:21px;color:#12264a}
+body[data-page="home"] #pathfinder .pathcards button span{font-size:13px;line-height:1.6;color:#66758e}
+body[data-page="my-classroom"] main>section:not(#learnerDashboard),body[data-page="classroom"] main>section:not(#ethanClassroom),body[data-page="block-lab"] main>section:not(#blockLab),body[data-page="code-studio"] main>section:not(#codeStudio),body[data-page="coding-tools"] main>section:not(#codingPlatforms),body[data-page="courses"] main>section:not(#courses),body[data-page="practice"] main>section:not(#practice):not(#challengeLab),body[data-page="projects"] main>section:not(#projects):not(#ethanWorkshop){display:none!important}
+body[data-page="my-classroom"] main>.learner-dashboard,body[data-page="classroom"] main>.ethan-classroom,body[data-page="block-lab"] main>.blocklab-section,body[data-page="code-studio"] main>.studio-section,body[data-page="coding-tools"] main>.coding-platforms,body[data-page="courses"] main>#courses,body[data-page="practice"] main>#practice,body[data-page="practice"] main>#challengeLab,body[data-page="projects"] main>#projects,body[data-page="projects"] main>#ethanWorkshop{display:block;max-width:1440px;margin-left:auto;margin-right:auto}
+body[data-page="my-classroom"] main>.learner-dashboard{padding-top:44px}
+body[data-page="practice"] main>#practice,body[data-page="practice"] main>#challengeLab,body[data-page="projects"] main>#projects,body[data-page="projects"] main>#ethanWorkshop{padding-top:48px;padding-bottom:54px}
+body[data-page="courses"] main>#courses,body[data-page="coding-tools"] main>#codingPlatforms,body[data-page="block-lab"] main>#blockLab,body[data-page="code-studio"] main>#codeStudio,body[data-page="classroom"] main>#ethanClassroom{padding-top:48px;padding-bottom:64px}
+body:not([data-page="home"]) .account-nav-link{display:none!important}
+body:not([data-page="home"]) .top{min-height:76px;height:auto;padding-top:10px;padding-bottom:10px;gap:clamp(10px,1.5vw,22px);box-shadow:0 5px 18px #0c285008}
+body:not([data-page="home"]) .top .brand{flex:none}
+body:not([data-page="home"]) .top .official-logo{display:block;width:142px;height:52px;object-fit:contain}
+body:not([data-page="home"]) .top nav{gap:clamp(10px,1.35vw,20px)}
+body:not([data-page="home"]) .top nav a{white-space:nowrap;font-size:12px}
+body:not([data-page="home"]) .top nav a[aria-current="page"]{color:#1457d9;position:relative}
+body:not([data-page="home"]) .top nav a[aria-current="page"]:after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:2px;border-radius:2px;background:#1457d9}
+@media(max-width:1120px){body:not([data-page="home"]) .top{gap:12px}body:not([data-page="home"]) .top nav{gap:10px}body:not([data-page="home"]) .top nav a{font-size:11px}}
+@media(max-width:980px){
+body[data-page="home"] main>.home-welcome{grid-template-columns:1fr;min-height:auto}
+body[data-page="home"] .home-account-card{justify-self:start;max-width:560px}
+body:not([data-page="home"]) .top nav{display:none;position:absolute;top:100%;left:0;right:0;margin:0;padding:18px 5%;background:#fff;border-bottom:1px solid #dce5f2;box-shadow:0 18px 30px #10213e16;flex-direction:column;align-items:stretch;gap:0}
+body:not([data-page="home"]) .top nav.open{display:flex}
+body:not([data-page="home"]) .top nav a{padding:12px 4px;font-size:13px}
+body:not([data-page="home"]) .top nav a[aria-current="page"]:after{display:none}
+body:not([data-page="home"]) .top .menubtn{display:inline-flex;align-items:center;justify-content:center}
+}
+@media(min-width:981px){body:not([data-page="home"]) .top .menubtn{display:none}}
+@media(max-width:620px){
+body[data-page="home"] main>.home-welcome{padding:38px 5%;gap:26px}
+body[data-page="home"] .hero-brand-mark{min-width:190px!important;min-height:82px!important}
+body[data-page="home"] .hero-brand-mark .official-logo{width:160px!important;height:58px!important}
+body[data-page="home"] .home-account-card{max-width:none}
+body[data-page="home"] .welcome-highlights{grid-template-columns:1fr}
+body:not([data-page="home"]) .top{padding-left:16px;padding-right:16px}
+body:not([data-page="home"]) .top .official-logo{width:118px;height:44px}
+body:not([data-page="home"]) .top .pill{padding:10px 12px;font-size:11px}
+}
