@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c39">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="assets/style.css">
+<title>Login or Create Account | Ethan Code</title>
+<meta name="description" content="Sign in or create your free Ethan Code learner account to access your classroom and synchronise learning progress.">
+</head>
+<body class="account-page" data-page="account">
+<header class="top account-top"><a class="brand" href="index.html" aria-label="Ethan Code home"><img class="official-logo" src="assets/ethan-code-logo.png" alt="Ethan Code"></a><a class="pill" href="index.html">Back to Ethan Code</a></header>
+<main class="account-shell">
+ <section class="account-intro"><span class="tag">YOUR LEARNING JOURNEY STARTS HERE</span><h1>Learn. Build. <em>Grow.</em></h1><p>Sign in to continue your coding journey, or create a free account to keep your learning progress connected across devices.</p><div class="account-benefits"><span>✓ Personal learning dashboard</span><span>✓ Cloud-synced progress</span><span>✓ Coding challenges and achievements</span></div></section>
+ <section class="account-card" aria-labelledby="accountTitle">
+  <div class="account-tabs"><button type="button" class="active" id="accountLoginTab">Sign in</button><button type="button" id="accountSignupTab">Create account</button></div>
+  <div class="account-card-heading"><span class="unique-kicker">ETHAN CODE ACCOUNT</span><h2 id="accountTitle">Welcome back</h2><p id="accountSubtitle">Sign in to continue where you left off.</p></div>
+  <form id="accountForm" novalidate>
+   <div id="accountNameWrap" hidden><label class="unique-label" for="accountName">Full name</label><input id="accountName" name="name" autocomplete="name" maxlength="100" placeholder="Your full name"></div>
+   <label class="unique-label" for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label class="unique-label" for="accountPassword">Password</label><input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters">
+   <div id="accountOtpWrap" hidden><label class="unique-label" for="accountOtp">Email verification code</label><input id="accountOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code sent to your email"><p class="account-hint">Check your inbox for the verification code, then select Verify email.</p></div>
+   <button class="primary account-submit" id="accountSubmit" type="submit">Sign in</button>
+   <button class="secondary account-verify" id="accountVerify" type="button" hidden>Verify email</button>
+   <p class="classroom-feedback" id="accountFeedback" role="status" aria-live="polite"></p>
+  </form>
+  <p class="account-footnote">By continuing, you agree to use Ethan Code responsibly and keep your sign-in details private.</p>
+ </section>
+</main>
+<footer><b>ETHAN CODE</b><span>Learn • Try • Build • Grow</span><small>Powered by Ethan Digital Academy</small></footer>
+<script type="module" src="assets/account-auth.js"></script>
+</body></html>
