@@ -317,7 +317,7 @@ body[data-page="home"]>.ethan-footer{width:100%;box-sizing:border-box;margin-top
 }
 
 
-/* Official Ethan Code logo on the redesigned homepage hero */
-body[data-page="home"] .hero-brand-mark{display:inline-flex;align-items:center;justify-content:flex-start;margin:0 0 18px;padding:7px 12px;border:1px solid #ffffff2b;border-radius:14px;background:#ffffff12;}
-body[data-page="home"] .hero-brand-mark .official-logo{width:150px;height:68px;object-fit:contain;object-position:left center;}
-@media(max-width:600px){body[data-page="home"] .hero-brand-mark{margin-bottom:14px;padding:5px 9px}body[data-page="home"] .hero-brand-mark .official-logo{width:128px;height:58px}}
+/* Official Ethan Code logo on the redesigned homepage hero — high-contrast visibility */
+body[data-page="home"] .hero-brand-mark{display:inline-flex!important;align-items:center;justify-content:flex-start;margin:0 0 22px;padding:10px 16px;border:1px solid #dce5f2;border-radius:14px;background:#fff!important;box-shadow:0 8px 24px #00163825;min-width:190px;min-height:82px;position:relative;z-index:5;}
+body[data-page="home"] .hero-brand-mark .official-logo{display:block!important;visibility:visible!important;opacity:1!important;width:170px!important;height:62px!important;max-width:100%;object-fit:contain;object-position:left center;}
+@media(max-width:600px){body[data-page="home"] .hero-brand-mark{margin-bottom:16px;padding:8px 12px;min-width:160px;min-height:70px}body[data-page="home"] .hero-brand-mark .official-logo{width:142px!important;height:52px!important}}
