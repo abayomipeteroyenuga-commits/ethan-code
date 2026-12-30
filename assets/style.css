@@ -295,36 +295,23 @@ body[data-page="home"] main>.home-account-welcome{grid-template-columns:minmax(0
 @media(max-width:600px){body[data-page="home"] main>.home-account-welcome{padding:35px 16px;gap:25px}.home-account-welcome h1{font-size:clamp(39px,11vw,55px)}.welcome-highlights{gap:7px}.welcome-highlights article{padding:11px 8px}.welcome-highlights span{font-size:12px}.welcome-highlights small{font-size:10px}.home-account-card{padding:20px;border-radius:17px}.ethan-footer{flex-direction:column;gap:8px}}
 
 
-/* ETHAN CODE — first-visit sign-in gateway */
+/* Independent ETHAN CODE landing page: welcome, account access, path selection, footer */
 body[data-page="home"]{min-height:100vh;background:#f5f8fc;display:flex;flex-direction:column}
-body[data-page="home"]>header{display:none!important}
-body[data-page="home"]>main{width:100%;flex:1;display:flex;align-items:center;justify-content:center;padding:38px 24px 46px;box-sizing:border-box}
-body[data-page="home"]>main>.launch-gate{width:min(1160px,100%);min-height:600px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(350px,.8fr);align-items:center;gap:clamp(36px,7vw,100px);padding:clamp(28px,5vw,70px);box-sizing:border-box;background:linear-gradient(135deg,#fff 0%,#f1f6ff 100%);border:1px solid #e1e9f5;border-radius:30px;box-shadow:0 25px 80px rgba(20,43,82,.09)}
-body[data-page="home"]>main>.launch-gate~section{display:none!important}
-.launch-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-width:0}
-.launch-logo{display:block;width:min(100%,510px);max-height:390px;object-fit:contain}
-.launch-brand>p{margin:22px 0 8px;color:#2860bb;font-size:12px;font-weight:900;letter-spacing:.22em}
-.launch-brand h1{margin:0;color:#10264d;font-size:clamp(28px,3.6vw,44px);line-height:1.12;letter-spacing:-.04em}
-.launch-brand>span{display:block;margin-top:12px;color:#687892;font-size:16px}
-.launch-account{justify-self:stretch;max-width:470px;width:100%;box-sizing:border-box}
-.launch-account .account-tabs{margin-bottom:24px}
-.launch-account .account-card-heading h2{color:#14284b}
-.launch-account .account-card-heading p{font-size:13px}
-.launch-account .account-footnote{text-align:center}
+body[data-page="home"]>main{width:100%;flex:1;display:flex;flex-direction:column;gap:28px;padding:34px 22px 38px;box-sizing:border-box}
+body[data-page="home"] .home-account-welcome{width:min(1240px,100%);margin:0 auto;min-height:570px;grid-template-columns:minmax(0,1.1fr) minmax(350px,.8fr);gap:clamp(28px,5vw,72px);align-items:center}
+body[data-page="home"] .welcome-copy{max-width:700px}
+body[data-page="home"] .home-account-card{justify-self:end}
+body[data-page="home"] .pathfinder{width:min(1240px,100%);margin:0 auto;padding:26px 0 10px}
 body[data-page="home"]>.ethan-footer{width:100%;box-sizing:border-box;margin-top:auto}
-@media(max-width:850px){
- body[data-page="home"]>main{padding:22px 15px 30px}
- body[data-page="home"]>main>.launch-gate{grid-template-columns:1fr;gap:24px;min-height:0;padding:30px 22px;border-radius:22px}
- .launch-logo{width:min(75%,330px);max-height:230px}
- .launch-brand>p{margin-top:12px}
- .launch-brand h1{font-size:clamp(27px,6vw,38px)}
- .launch-brand>span{font-size:14px}
- .launch-account{justify-self:center;max-width:520px}
+@media(max-width:900px){
+ body[data-page="home"] .home-account-welcome{grid-template-columns:1fr;min-height:0;padding:34px 22px}
+ body[data-page="home"] .home-account-card{justify-self:center}
 }
-@media(max-width:480px){
- body[data-page="home"]>main{padding:12px 10px 22px}
- body[data-page="home"]>main>.launch-gate{padding:22px 15px;gap:18px}
- .launch-logo{width:min(72%,250px);max-height:180px}
- .launch-account{padding:20px;border-radius:17px}
- .ethan-footer{gap:7px;padding:20px 12px}
+@media(max-width:600px){
+ body[data-page="home"]>main{padding:16px 12px 26px;gap:14px}
+ body[data-page="home"] .home-account-welcome{padding:27px 16px}
+ body[data-page="home"] .welcome-highlights{grid-template-columns:repeat(3,minmax(0,1fr))}
+ body[data-page="home"] .home-account-card{padding:20px}
+ body[data-page="home"] .pathfinder{padding:18px 4px}
+ body[data-page="home"] .pathcards{grid-template-columns:1fr}
 }
