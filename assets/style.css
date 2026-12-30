@@ -421,3 +421,9 @@ body:not([data-page="home"]) .top{padding-left:16px;padding-right:16px}
 body:not([data-page="home"]) .top .official-logo{width:118px;height:44px}
 body:not([data-page="home"]) .top .pill{padding:10px 12px;font-size:11px}
 }
+
+/* The homepage is the single account-entry point; classroom reuses that session. */
+body[data-page="classroom"] #classAuthPanel .cloud-auth-grid,
+body[data-page="classroom"] #classAuthPanel .cloud-auth-actions,
+body[data-page="classroom"] #classAuthPanel #cloudOtpPanel{display:none!important}
+body[data-page="classroom"] #classAuthPanel .cloud-auth-copy .primary{display:inline-flex;margin-top:12px;text-decoration:none}
