@@ -1,8 +1,8 @@
-const CACHE_NAME = 'ethan-code-v8-30';
+const CACHE_NAME = 'ethan-code-v8-31';
 const CORE_ASSETS = [
   './', './index.html', './account.html', './my-classroom.html', './courses.html', './coding-tools.html', './block-lab.html', './code-studio.html', './practice.html', './projects.html', './classroom.html', './assets/page-navigation.js', './assets/pro-navigation.js', './assets/pro-navigation.css', './manifest.webmanifest',
   './assets/style.css', './assets/ethan-code-logo.png', './assets/ethan-youth-coding.svg',
-  './assets/extra-courses.js', './assets/app.js', './assets/studio.js',
+  './assets/extra-courses.js', './assets/app.js', './assets/studio.js', './assets/python-studio.js', './assets/python-worker.js',
   './assets/challenges.js', './assets/blockly-lab.js', './assets/pwa.js', './assets/ethan-workshop.js', './assets/ethan-classroom-cloud.js', './assets/account-auth.js', './assets/auth-gate.js', './assets/learner-cloud-progress.js', './assets/learner-dashboard.js',
   './icons/icon-192.png', './icons/icon-512.png'
 ];
