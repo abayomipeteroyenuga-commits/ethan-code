@@ -52,6 +52,6 @@ $("accountForm")?.addEventListener("submit",submit);
   const session=await auth.getSession();
   if(session?.error)throw session.error;
   const user=session?.data?.user||session?.data?.session?.user||session?.user;
-  if(user){feedback("You are already signed in. Choose any page from the navigation menu.","success")}
+  // Keep the account form neutral when a valid session already exists.
  }catch(err){console.warn("Ethan Code session check:",err);feedback("Enter your email address and password to sign in or create an account.")}
 })();
