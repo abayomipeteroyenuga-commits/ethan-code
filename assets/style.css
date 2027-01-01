@@ -491,3 +491,21 @@ body[data-page="home"] #pathfinder>.lead{max-width:650px}
 #pythonOutput{min-height:130px;max-height:360px;overflow:auto;margin:0;padding:20px;background:#0c172b;color:#b9f6d1;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
 .python-safety{margin-top:14px;color:#65738a;font-size:12px;line-height:1.7}
 @media(max-width:600px){.python-toolbar{align-items:flex-start}.python-examples{width:100%}.python-examples select{flex:1;min-width:110px}.python-actions span{width:100%;margin-left:0}#pythonCode{min-height:240px}}
+/* Ethan Code cloud project portfolio */
+.cloud-projects{background:linear-gradient(145deg,#eef4ff,#fff 75%)}
+.cloud-project-toolbar{display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,1fr) auto auto;align-items:end;gap:12px;margin:20px 0;padding:18px;background:#fff;border:1px solid #d8e2f2;border-radius:18px}
+.cloud-project-toolbar label{display:grid;gap:7px;color:#52627c;font-size:12px;font-weight:800}
+.cloud-project-toolbar input,.cloud-project-toolbar select{width:100%;min-width:0;padding:12px;border:1px solid #d8e2f2;border-radius:10px;background:#fff;color:#14264b;font:inherit}
+.cloud-project-list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:25px}
+.cloud-project-list-head h3{margin:0}
+.cloud-project-list{display:grid;gap:10px;margin-top:12px}
+.cloud-project-row{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:15px 17px;border:1px solid #dce5f2;border-radius:14px;background:#fff}
+.cloud-project-row.selected{border-color:#3769d8;background:#f5f8ff}
+.cloud-project-row>div:first-child{display:grid;gap:5px;min-width:0}
+.cloud-project-row strong{color:#14264b;overflow-wrap:anywhere}
+.cloud-project-row small{color:#718098}
+.cloud-project-row>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+#cloudProjectStatus[data-state="error"]{color:#b42318}
+#cloudProjectStatus[data-state="success"]{color:#16734a}
+@media(max-width:760px){.cloud-project-toolbar{grid-template-columns:1fr 1fr}.cloud-project-toolbar button{width:100%}}
+@media(max-width:520px){.cloud-project-toolbar{grid-template-columns:1fr}.cloud-project-row{align-items:flex-start;flex-direction:column}.cloud-project-row>div:last-child{width:100%}}
