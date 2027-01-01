@@ -1,0 +1,58 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readdir, readFile, access } from "node:fs/promises";
+import { join } from "node:path";
+import { execFileSync } from "node:child_process";
+
+const root = process.cwd();
+const pages = [
+  "index.html", "my-classroom.html", "courses.html", "coding-tools.html",
+  "block-lab.html", "code-studio.html", "practice.html", "projects.html", "classroom.html"
+];
+
+test("all Ethan Code pages load the shared navigation", async () => {
+  for (const page of pages) {
+    const html = await readFile(join(root, page), "utf8");
+    assert.match(html, /assets\/pro-navigation\.js/, page + " must load shared navigation");
+  }
+});
+
+test("all local script references resolve", async () => {
+  for (const page of pages) {
+    const html = await readFile(join(root, page), "utf8");
+    const refs = [...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)].map(m => m[1]);
+    for (const ref of refs) {
+      if (/^(https?:)?\\/\\//i.test(ref) || ref.startsWith("data:")) continue;
+      await access(join(root, ref.split(/[?#]/)[0]));
+    }
+  }
+});
+
+test("all JavaScript files parse successfully", async () => {
+  const walk = async dir => {
+    const entries = await readdir(dir, { withFileTypes: true });
+    const files = [];
+    for (const entry of entries) {
+      const path = join(dir, entry.name);
+      if (entry.isDirectory()) files.push(...await walk(path));
+      else if (entry.isFile() && entry.name.endsWith(".js")) files.push(path);
+    }
+    return files;
+  };
+  const files = [...await walk(join(root, "assets")), join(root, "sw.js")];
+  for (const file of files) execFileSync(process.execPath, ["--check", file], { stdio: "pipe" });
+});
+
+test("classroom signup no longer contains the obsolete OTP flow", async () => {
+  const html = await readFile(join(root, "classroom.html"), "utf8");
+  const script = await readFile(join(root, "assets/ethan-classroom-cloud.js"), "utf8");
+  assert.doesNotMatch(html, /cloudOtpPanel|cloudVerifyOtp|Email verification code/i);
+  assert.doesNotMatch(script, /emailOtp\\.verifyEmail|cloudVerifyOtp|cloudOtpPanel/);
+});
+
+test("code previews remain sandboxed", async () => {
+  for (const page of ["my-classroom.html", "courses.html", "coding-tools.html", "block-lab.html", "code-studio.html", "practice.html", "projects.html", "classroom.html"]) {
+    const html = await readFile(join(root, page), "utf8");
+    assert.match(html, /<iframe[^>]*\\bsandbox=/i, page + " must keep iframe sandboxing");
+  }
+});
