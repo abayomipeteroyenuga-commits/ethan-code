@@ -21,3 +21,5 @@ CREATE POLICY ethan_code_projects_update_own ON public.ethan_code_projects
   FOR UPDATE TO authenticated USING (user_id = auth.user_id()) WITH CHECK (user_id = auth.user_id());
 CREATE POLICY ethan_code_projects_delete_own ON public.ethan_code_projects
   FOR DELETE TO authenticated USING (user_id = auth.user_id());
+
+GRANT SELECT, INSERT, UPDATE ON public.ethan_code_projects TO authenticated;
