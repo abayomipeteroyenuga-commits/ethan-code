@@ -56,3 +56,17 @@ test("code previews remain sandboxed", async () => {
     assert.match(html, /<iframe[^>]*\bsandbox=/i, page + " must keep iframe sandboxing");
   }
 });
+
+test("Python Lab is available and loaded on Code Studio", async () => {
+  const html = await readFile(join(root, "code-studio.html"), "utf8");
+  const script = await readFile(join(root, "assets/python-studio.js"), "utf8");
+  const worker = await readFile(join(root, "assets/python-worker.js"), "utf8");
+  const sw = await readFile(join(root, "sw.js"), "utf8");
+  assert.match(html, /id="pythonStudio"/);
+  assert.match(html, /assets\/python-studio\.js/);
+  assert.match(script, /new Worker\("assets\/python-worker\.js"\)/);
+  assert.match(worker, /pyodide\/v0\.27\.7/);
+  assert.match(script, /12000/);
+  assert.match(sw, /ethan-code-v8-31/);
+  assert.match(sw, /assets\/python-worker\.js/);
+});
