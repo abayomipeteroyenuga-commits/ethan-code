@@ -48,10 +48,11 @@ const courses=[
 ["Show What You Made","Presenting a project means explaining the problem, solution and what you learned.","A project is more than code. Explain who it helps, demonstrate the important features, mention a challenge and describe one future improvement.","At a school exhibition, you do not only display your work; you explain what it does and what you discovered while making it.","My project helps...\nIt can...\nI learned...\nNext I would improve...","Write a four-sentence presentation for your imaginary project.","Practise explaining it in simple words without reading technical terms only.","What belongs in a project presentation?",["Purpose, features and learning","Only file names","Only colours"],0,"A strong presentation explains what you built and what you learned."]]}
 ];
 if (Array.isArray(window.ETHAN_EXTRA_COURSES)) courses.push(...window.ETHAN_EXTRA_COURSES);
+window.ETHAN_CODE_COURSES = courses;
 
 let current={c:0,l:0};
 const state=()=>{try{const s=JSON.parse(localStorage.getItem("ethanKidsCode")||'{"done":[]}');return {done:Array.isArray(s.done)?s.done:[],stars:Number(s.stars)||0,checks:s.checks||{},missions:s.missions||{}}}catch{return {done:[],stars:0,checks:{},missions:{}}}};
-const save=s=>{try{localStorage.setItem("ethanKidsCode",JSON.stringify(s))}catch{}};
+const save=s=>{try{localStorage.setItem("ethanKidsCode",JSON.stringify(s));window.dispatchEvent(new CustomEvent("ethan:progress-updated",{detail:s}))}catch{}};
 function renderCourses(){const s=state();courseGrid.innerHTML=courses.map((c,i)=>{const complete=c.lessons.every((_,li)=>s.done.includes(i+"-"+li));return `<article data-i="${i}" class="${complete?'completed':''}" tabindex="0"><div class="courseicon">${c.icon}</div><b>${c.stage}</b><h3>${c.name}</h3><p>${c.desc}</p><span class="go">${c.lessons.length} lessons • ${complete?'Review':'Start learning'} →</span></article>`}).join("");document.querySelectorAll("#courseGrid article").forEach(x=>{x.onclick=()=>openLesson(+x.dataset.i,firstIncompleteInCourse(+x.dataset.i));x.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x.click()}}})}
 function firstIncompleteInCourse(ci){const s=state();const i=courses[ci].lessons.findIndex((_,li)=>!s.done.includes(ci+"-"+li));return i<0?0:i}
 function nextLesson(){const s=state();for(let ci=0;ci<courses.length;ci++){for(let li=0;li<courses[ci].lessons.length;li++){if(!s.done.includes(ci+"-"+li))return [ci,li]}}return [0,0]}
@@ -124,11 +125,12 @@ showProgress=function(){oldShowProgress();let s=state();if(starCount)starCount.t
 progressBtn.onclick=showProgress;
 
 if(menuBtn){
- menuBtn.onclick=()=>mainNav.classList.toggle("open");
+ menuBtn.onclick=()=>{const open=mainNav.classList.toggle("open");menuBtn.setAttribute("aria-expanded",String(open));menuBtn.setAttribute("aria-label",open?"Close menu":"Open menu")};
  mainNav.querySelectorAll("a").forEach(a=>a.onclick=()=>mainNav.classList.remove("open"));
 }
 
 
+window.addEventListener("ethan:cloud-state-loaded",()=>{renderCourses();if(typeof renderMissions==="function")renderMissions();});
 // v7.3 accessibility and progress controls
 resetProgress.onclick=()=>{if(confirm("Reset all Ethan Code lesson, quiz, mission and star progress on this device?")){localStorage.removeItem("ethanKidsCode");renderCourses();renderMissions();showProgress()}};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){mainNav.classList.remove("open");progressModal.classList.add("hidden")}});
