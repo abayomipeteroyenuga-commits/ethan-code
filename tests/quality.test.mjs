@@ -20,9 +20,9 @@ test("all Ethan Code pages load the shared navigation", async () => {
 test("all local script references resolve", async () => {
   for (const page of pages) {
     const html = await readFile(join(root, page), "utf8");
-    const refs = [...html.matchAll(/<script\\b[^>]*\\bsrc=["']([^"']+)["']/gi)].map(m => m[1]);
+    const refs = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["']/gi)].map(m => m[1]);
     for (const ref of refs) {
-      if (/^(https?:)?\\/\\//i.test(ref) || ref.startsWith("data:")) continue;
+      if (/^(https?:)?\/\//i.test(ref) || ref.startsWith("data:")) continue;
       await access(join(root, ref.split(/[?#]/)[0]));
     }
   }
@@ -47,12 +47,12 @@ test("classroom signup no longer contains the obsolete OTP flow", async () => {
   const html = await readFile(join(root, "classroom.html"), "utf8");
   const script = await readFile(join(root, "assets/ethan-classroom-cloud.js"), "utf8");
   assert.doesNotMatch(html, /cloudOtpPanel|cloudVerifyOtp|Email verification code/i);
-  assert.doesNotMatch(script, /emailOtp\\.verifyEmail|cloudVerifyOtp|cloudOtpPanel/);
+  assert.doesNotMatch(script, /emailOtp\.verifyEmail|cloudVerifyOtp|cloudOtpPanel/);
 });
 
 test("code previews remain sandboxed", async () => {
   for (const page of ["my-classroom.html", "courses.html", "coding-tools.html", "block-lab.html", "code-studio.html", "practice.html", "projects.html", "classroom.html"]) {
     const html = await readFile(join(root, page), "utf8");
-    assert.match(html, /<iframe[^>]*\\bsandbox=/i, page + " must keep iframe sandboxing");
+    assert.match(html, /<iframe[^>]*\bsandbox=/i, page + " must keep iframe sandboxing");
   }
 });
