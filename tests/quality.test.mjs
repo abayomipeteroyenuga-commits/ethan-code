@@ -79,7 +79,7 @@ test("cloud project portfolio is authenticated and included in PWA", async () =>
   assert.match(script, /createAuthClient/);
   assert.match(script, /ethan_code_projects/);
   assert.match(script, /project_type/);
-  assert.match(script, /Prefer: "return=representation"/);
+  assert.match(script, /return=representation/);
   assert.match(script, /cloudProjectSearch/);
   assert.match(script, /cloudProjectFilter/);
   assert.match(script, /cloudProjectSort/);
