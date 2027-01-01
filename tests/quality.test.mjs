@@ -67,7 +67,7 @@ test("Python Lab is available and loaded on Code Studio", async () => {
   assert.match(script, /new Worker\("assets\/python-worker\.js"\)/);
   assert.match(worker, /pyodide\/v0\.27\.7/);
   assert.match(script, /12000/);
-  assert.match(sw, /ethan-code-v8-31/);
+  assert.match(sw, /ethan-code-v8-32/);
   assert.match(sw, /assets\/python-worker\.js/);
 });
 test("cloud project portfolio is authenticated and included in PWA", async () => {
