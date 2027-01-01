@@ -67,7 +67,7 @@ test("Python Lab is available and loaded on Code Studio", async () => {
   assert.match(script, /new Worker\("assets\/python-worker\.js"\)/);
   assert.match(worker, /pyodide\/v0\.27\.7/);
   assert.match(script, /12000/);
-  assert.match(sw, /ethan-code-v8-32/);
+  assert.match(sw, /ethan-code-v8-33/);
   assert.match(sw, /assets\/python-worker\.js/);
 });
 test("cloud project portfolio is authenticated and included in PWA", async () => {
@@ -79,7 +79,13 @@ test("cloud project portfolio is authenticated and included in PWA", async () =>
   assert.match(script, /createAuthClient/);
   assert.match(script, /ethan_code_projects/);
   assert.match(script, /project_type/);
-  assert.match(script, /Prefer: "return=representation"/);
-  assert.match(sw, /ethan-code-v8-32/);
+  assert.match(script, /return=representation/);
+  assert.match(script, /cloudProjectSearch/);
+  assert.match(script, /cloudProjectFilter/);
+  assert.match(script, /cloudProjectSort/);
+  assert.match(script, /Duplicate/);
+  assert.match(script, /method:"DELETE"/);
+  assert.match(script, /DRAFT_KEY/);
+  assert.match(sw, /ethan-code-v8-33/);
   assert.match(sw, /assets\/cloud-projects\.js/);
 });
