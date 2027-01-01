@@ -474,3 +474,20 @@ body[data-page="home"] #pathfinder>.lead{max-width:650px}
 @media(max-width:1050px){body[data-page="home"] main>.corporate-hero{grid-template-columns:1fr 1fr;padding:48px 5%;gap:24px}.corporate-visual{min-height:390px}.corporate-hero h1{font-size:clamp(46px,6vw,66px)}.corporate-account{grid-column:1/-1}}
 @media(max-width:760px){body[data-page="home"] main>.corporate-hero{grid-template-columns:1fr;padding:38px 6% 42px;gap:26px;min-height:0}.corporate-copy{max-width:none}.corporate-visual{min-height:340px;max-width:540px}.corporate-photo-main{width:82%;height:78%}.corporate-photo-small{width:43%;height:42%;border-width:6px}.corporate-float-card{right:-2px;top:3%;padding:10px 12px}.corporate-account{grid-column:auto;width:100%;margin:12px auto 0}.corporate-proof{gap:8px}.corporate-proof small{font-size:10px}.corporate-feature-strip{grid-template-columns:1fr;width:88%;margin-top:24px}.corporate-feature-strip>div{border-right:0;border-bottom:1px solid #e7edf5;padding:17px 20px}.corporate-feature-strip>div:last-child{border-bottom:0}body[data-page="home"] #pathfinder{padding-top:46px}}
 @media(max-width:430px){.corporate-hero h1{font-size:46px}.corporate-hero .hero-brand-mark .official-logo{width:165px!important;height:60px!important}.corporate-visual{min-height:290px}.corporate-float-card{max-width:190px}.corporate-float-card small{font-size:9px}.corporate-proof{grid-template-columns:1fr;gap:12px}.corporate-proof>span{grid-template-columns:24px 1fr;align-items:center}.corporate-proof small{grid-column:2}}
+
+/* Ethan Code Python Lab */
+.python-studio{background:linear-gradient(145deg,#eef4ff,#fff 72%)}
+.python-shell{border:1px solid #d8e2f2;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 18px 45px #182f5914}
+.python-toolbar,.python-output-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 18px;background:#14264b;color:#eef4ff}
+.python-examples{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.python-examples select{padding:10px;border:1px solid #53668b;border-radius:8px;background:#fff;color:#14264b}
+.python-editor-label{display:block;padding:16px 18px 0;font-size:11px;font-weight:900;color:#52627c;letter-spacing:.08em}
+#pythonCode{display:block;width:100%;min-height:300px;resize:vertical;padding:20px;border:0;background:#091426;color:#d8f7e8;font:14px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;outline-offset:-4px}
+.python-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding:14px 18px;border-top:1px solid #e3eaf4}
+.python-actions span{margin-left:auto;color:#687891;font-size:12px}
+.python-output-wrap{border-top:1px solid #e3eaf4}
+.python-output-head{background:#edf3ff;color:#243b63}
+.python-output-head span{font-size:12px;color:#62728b}
+#pythonOutput{min-height:130px;max-height:360px;overflow:auto;margin:0;padding:20px;background:#0c172b;color:#b9f6d1;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace}
+.python-safety{margin-top:14px;color:#65738a;font-size:12px;line-height:1.7}
+@media(max-width:600px){.python-toolbar{align-items:flex-start}.python-examples{width:100%}.python-examples select{flex:1;min-width:110px}.python-actions span{width:100%;margin-left:0}#pythonCode{min-height:240px}}
