@@ -67,6 +67,19 @@ test("Python Lab is available and loaded on Code Studio", async () => {
   assert.match(script, /new Worker\("assets\/python-worker\.js"\)/);
   assert.match(worker, /pyodide\/v0\.27\.7/);
   assert.match(script, /12000/);
-  assert.match(sw, /ethan-code-v8-31/);
+  assert.match(sw, /ethan-code-v8-32/);
   assert.match(sw, /assets\/python-worker\.js/);
+});
+test("cloud project portfolio is authenticated and included in PWA", async () => {
+  const html = await readFile(join(root, "code-studio.html"), "utf8");
+  const script = await readFile(join(root, "assets/cloud-projects.js"), "utf8");
+  const sw = await readFile(join(root, "sw.js"), "utf8");
+  assert.match(html, /id="cloudProjects"/);
+  assert.match(html, /assets\/cloud-projects\.js/);
+  assert.match(script, /createAuthClient/);
+  assert.match(script, /ethan_code_projects/);
+  assert.match(script, /project_type/);
+  assert.match(script, /Prefer: "return=representation"/);
+  assert.match(sw, /ethan-code-v8-32/);
+  assert.match(sw, /assets\/cloud-projects\.js/);
 });
