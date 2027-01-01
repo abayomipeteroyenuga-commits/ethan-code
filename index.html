@@ -27,15 +27,12 @@
   <div class="account-tabs"><button type="button" class="active" id="accountLoginTab">Login</button><button type="button" id="accountSignupTab">Create account</button></div>
   <div class="account-card-heading"><span class="unique-kicker">YOUR ETHAN CODE ACCOUNT</span><h2 id="accountTitle">Welcome back</h2><p id="accountSubtitle">Login to continue your learning journey.</p></div>
   <form id="accountForm" novalidate>
-   <div id="accountNameWrap" hidden><label class="unique-label" for="accountName">Full name</label><input id="accountName" name="name" autocomplete="name" maxlength="100" placeholder="Enter your full name"></div>
-   <label class="unique-label" for="accountEmail">Email address</label><input id="accountEmail" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+   <label class="unique-label" for="accountUsername">Username</label><input id="accountUsername" name="username" type="text" autocomplete="username" minlength="3" maxlength="24" required placeholder="Choose a username">
    <label class="unique-label" for="accountPassword">Password</label><input id="accountPassword" name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="Enter your password">
-   <div id="accountOtpWrap" hidden><label class="unique-label" for="accountOtp">Email verification code</label><input id="accountOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="Enter the code sent to your email"><p class="account-hint">Check your inbox and enter the verification code.</p></div>
    <button class="primary account-submit" id="accountSubmit" type="submit">Login</button>
-   <button class="secondary account-verify" id="accountVerify" type="button" hidden>Verify email</button>
    <p class="classroom-feedback" id="accountFeedback" role="status" aria-live="polite">Use your Ethan Code account to access your learning dashboard.</p>
   </form>
-  <p class="account-footnote">New to Ethan Code? Select Create account to get started.</p>
+  <p class="account-footnote">New to Ethan Code? Choose Create account and set a username and password.</p>
  </section>
 </section>
 <section class="welcome-feature-strip corporate-feature-strip" aria-label="What learners can do with Ethan Code">
