@@ -59,27 +59,16 @@ function setSignedOut(){
 function showAuthError(error){feedback("cloudAuthFeedback",errorText(error),"error")}
 async function signUp(){
   const name=$("cloudAuthName").value.trim(),email=$("cloudAuthEmail").value.trim(),password=$("cloudAuthPassword").value;
-  if(!name||!email||password.length<8){feedback("cloudAuthFeedback","Enter your name, a valid email and a password of at least 8 characters.","error");return}
+  if(!name||!email||!$("cloudAuthEmail").checkValidity()||password.length<8){
+    feedback("cloudAuthFeedback","Enter your name, a valid email and a password of at least 8 characters.","error");return;
+  }
   try{
     $("cloudSignUp").disabled=true;
     const result=await auth.signUp.email({name,email,password});
     if(result?.error)throw result.error;
-    $("cloudOtpPanel").hidden=false;
-    feedback("cloudAuthFeedback","Account created. Enter the verification code sent to "+email+".");
-  }catch(e){showAuthError(e)}finally{$("cloudSignUp").disabled=false}
-}
-async function verifyEmail(){
-  const email=$("cloudAuthEmail").value.trim(),otp=$("cloudOtp").value.trim();
-  if(!email||!otp){feedback("cloudAuthFeedback","Enter the email address and verification code.","error");return}
-  try{
-    $("cloudVerifyOtp").disabled=true;
-    const result=await auth.emailOtp.verifyEmail({email,otp});
-    if(result?.error)throw result.error;
-    const login=await auth.signIn.email({email,password:$("cloudAuthPassword").value});
-    if(login?.error)throw login.error;
     await refreshSession();
-    feedback("cloudAuthFeedback","Email verified. Welcome to Ethan Code.","success");
-  }catch(e){showAuthError(e)}finally{$("cloudVerifyOtp").disabled=false}
+    feedback("cloudAuthFeedback","Account created successfully. Welcome to Ethan Code.","success");
+  }catch(e){showAuthError(e)}finally{$("cloudSignUp").disabled=false}
 }
 async function signIn(){
   const email=$("cloudAuthEmail").value.trim(),password=$("cloudAuthPassword").value;
@@ -258,7 +247,6 @@ function exportReport(){
 
 $("cloudSignUp").addEventListener("click",signUp);
 $("cloudSignIn").addEventListener("click",signIn);
-$("cloudVerifyOtp").addEventListener("click",verifyEmail);
 $("cloudSignOut").addEventListener("click",signOut);
 $("cloudCreateClass").addEventListener("click",createClass);
 $("cloudJoinClass").addEventListener("click",joinClass);
