@@ -509,3 +509,6 @@ body[data-page="home"] #pathfinder>.lead{max-width:650px}
 #cloudProjectStatus[data-state="success"]{color:#16734a}
 @media(max-width:760px){.cloud-project-toolbar{grid-template-columns:1fr 1fr}.cloud-project-toolbar button{width:100%}}
 @media(max-width:520px){.cloud-project-toolbar{grid-template-columns:1fr}.cloud-project-row{align-items:flex-start;flex-direction:column}.cloud-project-row>div:last-child{width:100%}}
+
+/* Cloud portfolio upgrades */
+.cloud-project-filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin:16px 0}.cloud-project-filters label{display:grid;gap:6px;color:#4d5d78;font-size:12px;font-weight:800}.cloud-project-filters input,.cloud-project-filters select{width:100%;min-width:0;border:1px solid #d8e2f0;border-radius:10px;padding:11px 12px;background:#fff;color:#15233d}.cloud-project-row>div:last-child{display:flex;gap:7px;flex-wrap:wrap}.cloud-project-row .danger-lite{color:#a52a35;border-color:#f0c9ce}@media(max-width:700px){.cloud-project-filters{grid-template-columns:1fr}.cloud-project-row>div:last-child{width:100%}}
