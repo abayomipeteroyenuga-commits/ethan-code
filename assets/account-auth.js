@@ -29,16 +29,19 @@ async function submit(e){
   if(mode==="login"){
    const result=await auth.signIn.email({email,password});
    if(result?.error)throw result.error;
-   feedback("Login successful. You are signed in. Choose any page from the navigation menu.","success");
+   feedback("Login successful. Opening your Ethan Code menu…","success");
+   window.location.assign("my-classroom.html");
   }else{
    const result=await auth.signUp.email({name:email.split("@")[0],email,password});
    if(result?.error)throw result.error;
    if(result?.data?.user||result?.data?.session||result?.user){
-    feedback("Account created successfully. You are ready to learn. Choose any page from the navigation menu.","success");
+    feedback("Account created successfully. Opening your Ethan Code menu…","success");
+    window.location.assign("my-classroom.html");
    }else{
     const login=await auth.signIn.email({email,password});
     if(login?.error)throw login.error;
-    feedback("Account created successfully. You are signed in.","success");
+    feedback("Account created successfully. Opening your Ethan Code menu…","success");
+    window.location.assign("my-classroom.html");
    }
   }
  }catch(err){console.error("Ethan Code account action failed:",err);feedback(errorMessage(err),"error")}
