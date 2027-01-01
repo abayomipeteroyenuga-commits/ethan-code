@@ -20,7 +20,6 @@ function errorMessage(e){
  return detail?String(detail):"We could not complete that request. Please check your details and connection, then try again.";
 }
 function validEmail(email){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)}
-function goToClassroom(){window.location.assign("my-classroom.html")}
 async function submit(e){
  e.preventDefault();
  const email=$("accountEmail").value.trim(),password=$("accountPassword").value,name=$("accountName").value.trim();
@@ -32,8 +31,7 @@ async function submit(e){
   if(mode==="login"){
    const result=await auth.signIn.email({email,password});
    if(result?.error)throw result.error;
-   feedback("Login successful. Opening your classroom…","success");
-   goToClassroom();
+   feedback("Login successful. You are signed in. Choose any page from the navigation menu.","success");
   }else{
    const result=await auth.signUp.email({name,email,password});
    if(result?.error)throw result.error;
@@ -55,8 +53,7 @@ async function verify(){
   if(result?.error)throw result.error;
   const login=await auth.signIn.email({email,password});
   if(login?.error)throw login.error;
-  feedback("Your email is verified. Welcome to Ethan Code! Opening your classroom…","success");
-  goToClassroom();
+  feedback("Your email is verified and you are signed in. Choose any page from the navigation menu.","success");
  }catch(err){console.error("Ethan Code email verification failed:",err);feedback(errorMessage(err),"error")}
  finally{button.disabled=false}
 }
@@ -69,6 +66,6 @@ $("accountVerify")?.addEventListener("click",verify);
   const session=await auth.getSession();
   if(session?.error)throw session.error;
   const user=session?.data?.user||session?.data?.session?.user||session?.user;
-  if(user){feedback("You are already signed in. Opening your classroom…","success");setTimeout(goToClassroom,450)}
+  if(user){feedback("You are already signed in. Choose any page from the navigation menu.","success")}
  }catch(err){console.warn("Ethan Code session check:",err);feedback("You can sign in or create an account below.")}
 })();
